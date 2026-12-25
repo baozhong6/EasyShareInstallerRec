@@ -79,7 +79,7 @@ find_block() {
 }
 
 ui_print "************************************"
-ui_print "*   CatShare System App Installer  *"
+ui_print "*   EasyShare System App Installer  *"
 ui_print "*      with LineageOS addon.d      *"
 ui_print "************************************"
 
@@ -161,8 +161,8 @@ if [ -n "$PRODUCT_BLOCK" ]; then
   fi
 fi
 
-# Storage space check (need ~15 MB)
-STORAGE_BUFFER=15360
+# Storage space check (need ~25 MB)
+STORAGE_BUFFER=25600
 if [ -n "$PRODUCT_MNT" ]; then
   PRODUCT_STORAGE=$(df "$PRODUCT_MNT" 2>/dev/null | tail -1 | tr -s ' ' | cut -d ' ' -f4)
   if [ -n "$PRODUCT_STORAGE" ] && [ "$PRODUCT_STORAGE" -lt "$STORAGE_BUFFER" ]; then
@@ -178,24 +178,24 @@ fi
 cd system
 
 ui_print "Generating addon.d survival script..."
-cat addon.d/addond_head > addon.d/70-catshare.sh
+cat addon.d/addond_head > addon.d/70-easyshare.sh
 for f in $(find . ! -path "./addon.d/*" -type f); do
   line=$(echo "$f" | sed 's/\.\///')
-  echo "$line" >> addon.d/70-catshare.sh
+  echo "$line" >> addon.d/70-easyshare.sh
 done
-cat addon.d/addond_tail >> addon.d/70-catshare.sh
+cat addon.d/addond_tail >> addon.d/70-easyshare.sh
 rm -f addon.d/addond_head addon.d/addond_tail
 
-ui_print "Removing old CatShare instances..."
+ui_print "Removing old EasyShare instances..."
 if [ -n "$PRODUCT_MNT" ]; then
-  rm -rf  "${PRODUCT_MNT}/priv-app/CatShare"
-  rm -f   "${PRODUCT_MNT}/etc/permissions/privapp-permissions-catshare.xml"
+  rm -rf  "${PRODUCT_MNT}/priv-app/EasyShare"
+  rm -f   "${PRODUCT_MNT}/etc/permissions/privapp-permissions-easyshare.xml"
 fi
 # Also clean up any old install in system/product in case it ended up there before
-rm -rf "${SYSTEM_OUT}/product/priv-app/CatShare"
-rm -rf "${SYSTEM_OUT}/priv-app/CatShare"
-rm -f  "${SYSTEM_OUT}/product/etc/permissions/privapp-permissions-catshare.xml"
-rm -f  "${SYSTEM_OUT}/etc/permissions/privapp-permissions-catshare.xml"
+rm -rf "${SYSTEM_OUT}/product/priv-app/EasyShare"
+rm -rf "${SYSTEM_OUT}/priv-app/EasyShare"
+rm -f  "${SYSTEM_OUT}/product/etc/permissions/privapp-permissions-easyshare.xml"
+rm -f  "${SYSTEM_OUT}/etc/permissions/privapp-permissions-easyshare.xml"
 
 ui_print "Preparing file permissions..."
 for d in $(find . -mindepth 1 -type d); do
@@ -213,19 +213,19 @@ for f in $(find . -type f); do
   set_con system_file "$f"
 done
 
-ui_print "Copying CatShare files..."
+ui_print "Copying EasyShare files..."
 if [ -n "$PRODUCT_MNT" ]; then
   # Copy product-specific files directly to the mounted product partition
   ui_print "  -> /mnt/product (dedicated product partition)"
-  mkdir -p "${PRODUCT_MNT}/priv-app/CatShare"
+  mkdir -p "${PRODUCT_MNT}/priv-app/EasyShare"
   mkdir -p "${PRODUCT_MNT}/etc/permissions"
-  cp --preserve=a product/priv-app/CatShare/CatShare.apk \
-                   "${PRODUCT_MNT}/priv-app/CatShare/CatShare.apk"
-  cp --preserve=a product/etc/permissions/privapp-permissions-catshare.xml \
-                   "${PRODUCT_MNT}/etc/permissions/privapp-permissions-catshare.xml"
+  cp --preserve=a product/priv-app/EasyShare/EasyShare.apk \
+                   "${PRODUCT_MNT}/priv-app/EasyShare/EasyShare.apk"
+  cp --preserve=a product/etc/permissions/privapp-permissions-easyshare.xml \
+                   "${PRODUCT_MNT}/etc/permissions/privapp-permissions-easyshare.xml"
   # Copy addon.d script into system
   mkdir -p "${SYSTEM_OUT}/addon.d"
-  cp --preserve=a addon.d/70-catshare.sh "${SYSTEM_OUT}/addon.d/70-catshare.sh"
+  cp --preserve=a addon.d/70-easyshare.sh "${SYSTEM_OUT}/addon.d/70-easyshare.sh"
 else
   # No separate product partition: write everything under system/product
   ui_print "  -> ${SYSTEM_OUT} (integrated product)"
@@ -234,5 +234,5 @@ fi
 
 cleanup
 
-ui_print "CatShare installed successfully!"
+ui_print "EasyShare installed successfully!"
 exit 0

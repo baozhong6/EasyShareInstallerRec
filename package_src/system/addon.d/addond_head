@@ -2,7 +2,7 @@
 #
 # ADDOND_VERSION=3
 #
-# /system/addon.d/70-catshare.sh
+# /system/addon.d/70-easyshare.sh
 #
 . /tmp/backuptool.functions
 

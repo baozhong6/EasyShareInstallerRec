@@ -7,10 +7,10 @@ import zipfile
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(BASE_DIR, "package_src")
 UNINSTALL_SRC_DIR = os.path.join(BASE_DIR, "uninstaller_src")
-APK_PATH = os.path.join(BASE_DIR, "catshare.apk")
+APK_PATH = os.path.join(BASE_DIR, "easyshare.apk")
 
-INSTALL_ZIP = os.path.join(BASE_DIR, "CatShare-addon.d-arm64.zip")
-UNINSTALL_ZIP = os.path.join(BASE_DIR, "CatShare-uninstaller-arm64.zip")
+INSTALL_ZIP = os.path.join(BASE_DIR, "EasyShare-addon.d-arm64.zip")
+UNINSTALL_ZIP = os.path.join(BASE_DIR, "EasyShare-uninstaller-arm64.zip")
 TEMP_BUILD_DIR = os.path.join(BASE_DIR, ".build_tmp")
 
 def pack_directory_to_zip(source_dir, output_zip):
@@ -34,7 +34,7 @@ def pack_directory_to_zip(source_dir, output_zip):
 def build_installer():
     print("\n--- [1/2] Building Installer Package ---")
     if not os.path.isfile(APK_PATH):
-        raise FileNotFoundError(f"CatShare APK not found at: {APK_PATH}")
+        raise FileNotFoundError(f"EasyShare APK not found at: {APK_PATH}")
     if not os.path.isdir(SRC_DIR):
         raise FileNotFoundError(f"Source template directory not found at: {SRC_DIR}")
 
@@ -44,10 +44,10 @@ def build_installer():
     # 1. Copy package_src tree
     shutil.copytree(SRC_DIR, TEMP_BUILD_DIR)
 
-    # 2. Place catshare.apk into priv-app/CatShare/CatShare.apk
-    target_apk_dir = os.path.join(TEMP_BUILD_DIR, "system", "product", "priv-app", "CatShare")
+    # 2. Place easyshare.apk into priv-app/EasyShare/EasyShare.apk
+    target_apk_dir = os.path.join(TEMP_BUILD_DIR, "system", "product", "priv-app", "EasyShare")
     os.makedirs(target_apk_dir, exist_ok=True)
-    target_apk_path = os.path.join(target_apk_dir, "CatShare.apk")
+    target_apk_path = os.path.join(target_apk_dir, "EasyShare.apk")
     print(f"Copying {APK_PATH} -> {target_apk_path}...")
     shutil.copy2(APK_PATH, target_apk_path)
 

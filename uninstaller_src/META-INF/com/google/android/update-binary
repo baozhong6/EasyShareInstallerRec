@@ -49,7 +49,7 @@ find_block() {
 }
 
 ui_print "************************************"
-ui_print "*  CatShare Uninstaller for LineageOS*"
+ui_print "* EasyShare Uninstaller for LineageOS*"
 ui_print "************************************"
 
 TMP=/tmp
@@ -124,25 +124,25 @@ if [ -n "$PRODUCT_BLOCK" ]; then
   fi
 fi
 
-ui_print "Removing CatShare application files..."
+ui_print "Removing EasyShare application files..."
 # 1. Remove from dedicated product partition mount point
 if [ -n "$PRODUCT_MNT" ]; then
-  rm -rf "${PRODUCT_MNT}/priv-app/CatShare"
-  rm -f  "${PRODUCT_MNT}/etc/permissions/privapp-permissions-catshare.xml"
+  rm -rf "${PRODUCT_MNT}/priv-app/EasyShare"
+  rm -f  "${PRODUCT_MNT}/etc/permissions/privapp-permissions-easyshare.xml"
 fi
 
 # 2. Also clean up any stale copies in system/product directory
-rm -rf "${SYSTEM_OUT}/product/priv-app/CatShare"
-rm -rf "${SYSTEM_OUT}/priv-app/CatShare"
-rm -f  "${SYSTEM_OUT}/product/etc/permissions/privapp-permissions-catshare.xml"
-rm -f  "${SYSTEM_OUT}/etc/permissions/privapp-permissions-catshare.xml"
+rm -rf "${SYSTEM_OUT}/product/priv-app/EasyShare"
+rm -rf "${SYSTEM_OUT}/priv-app/EasyShare"
+rm -f  "${SYSTEM_OUT}/product/etc/permissions/privapp-permissions-easyshare.xml"
+rm -f  "${SYSTEM_OUT}/etc/permissions/privapp-permissions-easyshare.xml"
 
 # 3. Remove addon.d survival scripts
 ui_print "Removing addon.d survival scripts..."
-rm -f "${SYSTEM_OUT}/addon.d/70-catshare.sh"
-rm -f "${SYSTEM_MNT}/addon.d/70-catshare.sh"
+rm -f "${SYSTEM_OUT}/addon.d/70-easyshare.sh"
+rm -f "${SYSTEM_MNT}/addon.d/70-easyshare.sh"
 
 cleanup
 
-ui_print "CatShare has been successfully removed!"
+ui_print "EasyShare has been successfully removed!"
 exit 0
